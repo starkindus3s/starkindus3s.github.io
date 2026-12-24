@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mL3IFUSUrnJiXcHSL19zvLUVjdGIS4Ind1MKCIx9fY8='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="I'm Daniel Dela Cruz, and I'm learning to build AI tools for small businesses. My first demo turns a messy order email into spreadsheet rows and marks what to check.">
+<meta name="description" content="I'm Daniel Dela Cruz, and I'm learning to build AI and automation tools for small businesses. One demo turns a messy order email into spreadsheet rows. The other finds where two lists don't agree.">
 <meta property="og:title" content="I build small tools that take repetitive work off your hands.">
-<meta property="og:description" content="I'm Daniel Dela Cruz, and I'm learning to build AI tools for small businesses. My first demo turns a messy order email into spreadsheet rows and marks what to check.">
+<meta property="og:description" content="I'm Daniel Dela Cruz, and I'm learning to build AI and automation tools for small businesses. One demo turns a messy order email into spreadsheet rows. The other finds where two lists don't agree.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://starkindus3s.github.io/">
 <meta property="og:image" content="https://starkindus3s.github.io/main-page-preview.png">
@@ -50,6 +50,8 @@ h1{max-width:17ch;margin:0 auto;font-size:clamp(38px,5.8vw,84px);font-weight:800
 
 /* The real build */
 .real{background:var(--near-black);border-radius:20px;padding:40px;margin-bottom:112px}
+.real:has(+.real){margin-bottom:24px}.real+.real td:first-child{white-space:nowrap}
+.lists p{font:700 clamp(20px,2vw,26px)/1.25 "Plus Jakarta Sans",PlusFallback,system-ui,sans-serif;letter-spacing:-.02em;border:1px solid var(--line);border-radius:12px;padding:20px}.lists p+p{margin-top:12px}.lists small{display:block;margin-top:4px;font:400 16px/1.4 Inter,InterFallback,system-ui,sans-serif;letter-spacing:0;color:var(--soft)}
 .flow{display:grid;grid-template-columns:minmax(0,5fr) 40px minmax(0,6fr);gap:32px;align-items:center}
 .mail{font-weight:700;font-size:clamp(24px,2.5vw,34px);line-height:1.42;letter-spacing:-.025em}
 .mail span{border-radius:8px;padding:2px 4px;margin:0 -1px;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -113,7 +115,7 @@ footer .me{color:var(--white)}
 <main id="main">
 <header class="hero wrap">
   <h1>I build small tools that take repetitive work off your hands.</h1>
-  <p>I'm Daniel Dela Cruz, and I'm learning to build AI tools for small businesses. My first demo turns a messy order email into spreadsheet rows and marks what to check.</p>
+  <p>I'm Daniel Dela Cruz, and I'm learning to build AI and automation tools for small businesses. One demo turns a messy order email into spreadsheet rows. The other finds where two lists don't agree.</p>
 </header>
 
 <div class="wrap"><section class="real" aria-labelledby="real-name">
@@ -143,14 +145,43 @@ footer .me{color:var(--white)}
     <div><dt>21 of 23 rows right</dt><dd>One run on 10 made-up emails. Both wrong rows were flagged.</dd></div>
     <div><dt>What it still misses</dt><dd>If the AI skips an item that has no number, nothing warns you.</dd></div>
   </dl>
+</section>
+
+<section class="real" aria-labelledby="finder-name">
+  <div class="intro">
+    <div>
+      <h2 id="finder-name">Spreadsheet mismatch finder</h2>
+      <p>Two lists go in, and only the rows that don't agree come out. No AI, because comparing two lists doesn't need it.</p>
+    </div>
+    <div class="go">
+      <a class="btn" href="https://starkindus3s.github.io/spreadsheet-mismatch-finder-demo/" target="_blank" rel="noopener">Try the mismatch finder</a>
+      <p>Use the sample shop or your own lists. They stay in your browser.</p>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="lists"><p>Website list<small>23 rows</small></p><p>Stockroom list<small>22 rows</small></p></div>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    <table>
+      <thead><tr><th scope="col">SKU</th><th scope="col">Problem</th><th scope="col">Website</th><th scope="col">Stockroom</th></tr></thead>
+      <tbody>
+        <tr><td>MUG-01</td><td class="flag">Price differs</td><td>12.50</td><td>13.50</td></tr>
+        <tr><td>MUG-03</td><td class="flag">Quantity differs</td><td>30</td><td>26</td></tr>
+        <tr><td>TEE-04</td><td class="flag">Missing</td><td>listed</td><td>not listed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <dl>
+    <div><dt>500 of 500 planted mistakes found</dt><dd>One in each of 500 made-up lists. Real lists may still turn up something new.</dd></div>
+    <div><dt>What it can't do</dt><dd>It doesn't know which list is right, and IDs have to be written the same way in both.</dd></div>
+  </dl>
 </section></div>
 <script>(()=>{const f=document.querySelector('.flow');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;f.classList.add('wait');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f.classList.replace('wait','go-now')}},{threshold:.4}).observe(f.querySelector('table'))})()</script>
 
 <section class="how wrap" id="how">
   <h2 class="big">AI only where it's needed.</h2>
   <div>
-    <p>I've worked in customer service since 2014. Reading a messy email needs AI. Checking for a missing price doesn't.</p>
-    <p>This demo runs on made-up data. I show how it scored and what it still gets wrong.</p>
+    <p>I've worked in customer service since 2014. Reading a messy email needs AI. Comparing two lists doesn't.</p>
+    <p>I test each demo on made-up data. I show how it scored and what it still gets wrong.</p>
   </div>
 </section>
 
