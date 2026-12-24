@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mL3IFUSUrnJiXcHSL19zvLUVjdGIS4Ind1MKCIx9fY8='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="I'm Daniel Dela Cruz, and I'm learning to build AI and automation tools for small businesses. One demo turns a messy order email into spreadsheet rows. The other finds where two lists don't agree.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mL3IFUSUrnJiXcHSL19zvLUVjdGIS4Ind1MKCIx9fY8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="I'm Daniel Dela Cruz, and I'm learning to build AI tools, automations and websites for small businesses. Here are two tools you can try and a practice website.">
 <meta property="og:title" content="I build small tools that take repetitive work off your hands.">
-<meta property="og:description" content="I'm Daniel Dela Cruz, and I'm learning to build AI and automation tools for small businesses. One demo turns a messy order email into spreadsheet rows. The other finds where two lists don't agree.">
+<meta property="og:description" content="I'm Daniel Dela Cruz, and I'm learning to build AI tools, automations and websites for small businesses. Here are two tools you can try and a practice website.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://starkindus3s.github.io/">
 <meta property="og:image" content="https://starkindus3s.github.io/main-page-preview.png">
@@ -63,10 +63,13 @@ td:last-child,th:last-child{padding-right:0;text-align:right}
 td.flag{color:var(--orange);font-weight:600}
 .empty{color:var(--slate)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:center;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
-.intro h2{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.intro h2,.intro h3{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .intro p{color:var(--soft);margin-top:12px;max-width:56ch}
 .intro .go p{font-size:14px;max-width:none}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 64px;margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}dt{font-weight:600}dd{color:var(--soft)}
+
+.group{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin-bottom:24px}
+.shot{display:block;border-radius:12px;overflow:hidden}.shot img{display:block;width:100%;height:auto}
 
 .big{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.035em}
 .how{padding-top:112px;padding-bottom:112px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:start}
@@ -115,7 +118,7 @@ footer .me{color:var(--white)}
 <main id="main">
 <header class="hero wrap">
   <h1>I build small tools that take repetitive work off your hands.</h1>
-  <p>I'm Daniel Dela Cruz, and I'm learning to build AI and automation tools for small businesses. One demo turns a messy order email into spreadsheet rows. The other finds where two lists don't agree.</p>
+  <p>I'm Daniel Dela Cruz, and I'm learning to build AI tools, automations and websites for small businesses. Here are two tools you can try and a practice website.</p>
 </header>
 
 <div class="wrap"><section class="real" aria-labelledby="real-name">
@@ -174,6 +177,25 @@ footer .me{color:var(--white)}
     <div><dt>500 of 500 planted mistakes found</dt><dd>One in each of 500 made-up lists. Real lists may still turn up something new.</dd></div>
     <div><dt>What it can't do</dt><dd>It doesn't know which list is right, and IDs have to be written the same way in both.</dd></div>
   </dl>
+</section>
+
+<h2 class="group" id="websites">Websites</h2>
+<section class="real" aria-labelledby="coffee-name">
+  <div class="intro">
+    <div>
+      <h3 id="coffee-name">Coffee franchise website</h3>
+      <p>A practice site for a made-up Vietnamese coffee brand. Visitors pick a cart, kiosk or shop and see every cost before they ask.</p>
+    </div>
+    <div class="go">
+      <a class="btn" href="https://starkindus3s.github.io/coffee-franchise-website-demo/">Visit the coffee website</a>
+      <p>Move the slider to see a sample month.</p>
+    </div>
+  </div>
+  <a class="shot" href="https://starkindus3s.github.io/coffee-franchise-website-demo/" tabindex="-1" aria-hidden="true"><img src="coffee-franchise-website.jpg" width="1280" height="800" loading="lazy" alt=""></a>
+  <dl>
+    <div><dt>What you can try</dt><dd>Compare three sizes, and see how cups sold a day change what's left each month.</dd></div>
+    <div><dt>What isn't real</dt><dd>The brand, people and prices are made up. The form doesn't send anything.</dd></div>
+  </dl>
 </section></div>
 <script>(()=>{const f=document.querySelector('.flow');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;f.classList.add('wait');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f.classList.replace('wait','go-now')}},{threshold:.4}).observe(f.querySelector('table'))})()</script>
 
@@ -181,7 +203,7 @@ footer .me{color:var(--white)}
   <h2 class="big">AI only where it's needed.</h2>
   <div>
     <p>I've worked in customer service since 2014. Reading a messy email needs AI. Comparing two lists doesn't.</p>
-    <p>I test each demo on made-up data. I show how it scored and what it still gets wrong.</p>
+    <p>I test each tool on made-up data. I show how it scored and what it still gets wrong.</p>
   </div>
 </section>
 
