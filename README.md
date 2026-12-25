@@ -1,4 +1,4 @@
-# Daniel Dela Cruz: main page
+# Daniel Vega: main page
 
 The page at https://starkindus3s.github.io/. It shows the small tools and practice websites I build while learning to build with AI.
 
